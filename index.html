@@ -94,7 +94,7 @@ html[data-theme=dark] #catList .category-card{background:#1b2330;border-color:#3
 <section class="page" id="page-summary"><div class="panel"><h2>費用整理表</h2><div class="toolbar summary-month-row"><input type="month" id="summaryMonth" aria-label="整理月份"><button type="button" id="summaryAll" class="outline">全部期間</button></div><div class="summary-cards"><div class="summary-card"><small>銀行＋現金合計</small><strong id="bankTotal" class="blue">NT$0</strong></div><div class="summary-card"><small>信用卡未繳合計</small><strong id="cardTotal" class="red">NT$0</strong></div><div class="summary-card net"><small>扣除卡債後淨額</small><strong id="netTotal" class="black">NT$0</strong></div></div><div class="tablewrap"><table><thead><tr><th>帳戶名稱</th><th>期末餘額／未繳</th><th>本期收入</th><th>本期支出／刷卡</th><th>本期轉入／繳款</th><th>本期轉出</th></tr></thead><tbody id="summaryBody"></tbody></table></div><div class="note">銀行／現金「目前餘額」＝期初餘額＋累計收入－累計支出＋淨轉入；信用卡「未繳金額」＝期初未繳＋累計刷卡－累計繳款。表格保留各帳戶本期收支、轉入及轉出欄位；選定月份時，期末數字截至該月份月底。</div><div class="small" id="summaryFoot" style="margin-top:15px"></div></div></section>
 <section class="page" id="page-accounts"><div class="account-layout"><div class="panel"><div class="account-head"><h2>我的帳戶</h2><button class="outline" type="button" id="openAccountForm">＋ 新增帳戶</button></div><div class="small">上下箭頭可調整帳戶順序；有交易的帳戶請停用，保留歷史紀錄。</div><div id="accountList"></div></div><dialog id="accountFormPanel" class="account-modal" aria-labelledby="accountFormTitle"><div class="account-head"><h2 id="accountFormTitle">新增帳戶</h2><button type="button" class="modal-close outline" id="closeAccountForm" aria-label="關閉新增帳戶視窗">✕</button></div><form id="accountForm" class="fields"><div><label for="accountName">帳戶名稱</label><input id="accountName" required maxlength="70" placeholder="例如：郵局"></div><div><label for="accountKind">帳戶類型</label><select id="accountKind"><option value="bank">銀行</option><option value="cash">現金</option><option value="card">信用卡</option></select></div><div><label for="accountOpening">期初餘額／信用卡期初未繳（元）</label><input id="accountOpening" type="number" step="1" min="-999999999" max="999999999" value="0" required></div><div class="small">銀行與現金可填負數；信用卡期初未繳金額不可小於 0。修改期初數字會重新計算目前餘額。</div><div id="cardSettings" class="two hide"><div><label>每月結帳日</label><input id="closeDay" type="number" min="1" max="31" placeholder="未設定"></div><div><label>繳款截止日</label><input id="dueDay" type="number" min="1" max="31" placeholder="未設定"></div></div><button class="primary" type="submit" id="saveAccount">確認新增</button><button class="outline hide" type="button" id="cancelEdit">取消編輯</button></form></dialog></div><div class="panel"><details id="categoryPanel"><summary><span class="section-title">分類管理</span></summary><div class="category-controls"><select id="catType" aria-label="分類類型"><option value="expense">支出分類</option><option value="income">收入分類</option></select><button class="outline" type="button" id="catAdd">＋ 新增分類</button></div><div class="small category-hint">點擊上下箭頭調整分類順序；停用分類保留歷史紀錄。</div><div id="catList"></div></details></div><div class="panel"><details open id="backupPanel"><summary><span class="section-title">☁️ 資料管理與備份</span></summary><div class="backup-group"><div class="backup-status-row"><div><strong id="cloudStatus">☁️ 雲端帳號：尚未設定</strong><div class="backup-hint" id="cloudHint">未登入時資料保存在本機；登入後可同步至個人雲端</div></div><button type="button" id="cloudSetup" class="outline backup-small-btn">Google 登入</button></div></div><div class="backup-group"><div class="backup-group-title">資料匯出</div><div class="backup-button-row"><button type="button" id="backupCsv" class="outline">自選期間匯出 CSV</button><button id="backupJson" class="outline">匯出完整 JSON</button></div></div><div class="backup-group"><div class="backup-group-title">資料還原</div><button id="restoreJson" class="outline">匯入備份檔案（JSON）</button><input id="restoreFile" type="file" accept=".json,application/json" class="hide"><div class="backup-hint">完整還原目前支援 JSON；CSV 用於資料匯出與閱讀，尚不支援匯入。</div></div><div class="backup-hint backup-footer">還原前會驗證格式並預覽資料，確認後才會覆蓋目前資料。請妥善保管備份檔案。</div></details></div></section>
 <section class="page" id="page-transfer"><div class="panel"><h2>轉帳／信用卡繳款</h2><form id="transferForm" class="fields"><div><label for="transferDate">日期</label><input id="transferDate" type="date" required></div><div><label for="transferFrom">轉出帳戶（銀行／現金）</label><select id="transferFrom" required></select></div><div><label for="transferTo">轉入帳戶／繳款信用卡</label><select id="transferTo" required></select></div><div><label for="transferAmount">金額（元）</label><input id="transferAmount" type="number" min="1" max="999999999" step="1" inputmode="numeric" required></div><div><label for="transferNote">備註</label><input id="transferNote" maxlength="200" placeholder="例如：台新繳星展卡費"></div><button class="primary" type="submit">確認轉帳／繳款</button></form><div class="note">轉帳及繳卡費只調整帳戶餘額，不會再次計入生活收入或支出。信用卡只能作為繳款目的帳戶。</div><h2 style="margin-top:20px">轉帳與繳款紀錄</h2><div class="two transfer-filters"><select id="transferYear" aria-label="篩選年份"><option value="">全部年份</option></select><select id="transferMonth" aria-label="篩選月份"><option value="">全部月份</option></select></div><div id="transferList"></div></div><div class="panel extra-panel"><details id="fixedDetails"><summary><span id="fixedTitle">新增固定花費<small>定期扣款、分期付款、固定轉帳</small></span></summary><form id="fixedForm" class="extra-fields"><div class="wide"><label>費用類型</label><select id="fKind"><option>定期扣款</option><option>分期付款</option><option>固定轉帳</option></select></div><div><label>項目名稱</label><input id="fName" required maxlength="100"></div><div><label id="fAmountLabel">每期金額</label><input id="fAmount" type="number" min="1" max="999999999" step="1" required></div><div><label>扣款／轉出帳戶</label><select id="fFrom" required></select></div><div><label id="fCatLabel">分類</label><select id="fCat"></select></div><div><label>下次扣款日期</label><input id="fDate" type="date" required></div><div><label>扣款週期</label><select id="fFreq"><option value="1">每月</option><option value="3">每季</option><option value="6">每半年</option><option value="12">每年</option></select></div><div class="wide two hide" id="fPeriods"><div><label>總分期期數</label><input id="fN" type="number" min="1" max="600" value="12"></div><div><label>已繳期數</label><input id="fPaid" type="number" min="0" value="0"></div></div><div class="wide small" id="fPreview"></div><button class="outline wide" id="fSave">＋ 新增固定花費</button><button type="button" class="outline wide hide" id="fCancel">取消修改</button></form></details><div class="extra-caption small"><span>固定花費明細</span><span id="fCount"></span></div><div id="fList"></div><details id="fCompleted"><summary id="fCompletedTitle">已完成項目</summary><div id="fCompletedList"></div></details></div></section>
-<section class="page" id="page-review"><div class="panel"><h2>信用卡帳單核對</h2><div class="fields"><div><label for="reviewCard">信用卡</label><select id="reviewCard"></select></div><div><label for="reviewMonth">帳單月份</label><input type="month" id="reviewMonth"></div><div class="review-dates"><div><span>刷卡日期範圍</span><div id="reviewRange"></div></div><div><label for="reviewDue">最後繳款截止日</label><input type="date" id="reviewDue"></div></div><div><label for="reviewAmount">銀行帳單費用</label><input type="number" step="1" id="reviewAmount" placeholder="請輸入銀行帳單金額"></div></div><div class="summary-cards"><div class="summary-card"><small>帳單金額</small><strong class="red" id="reviewTotal">—</strong></div><div class="summary-card"><small>已核對金額</small><strong class="blue" id="reviewMatched">—</strong></div><div class="summary-card net"><small>核對差額</small><strong id="reviewDiff">—</strong></div></div><h2 class="review-heading">帳單明細核對</h2><div id="reviewStatus" class="note"></div><div id="reviewList"></div></div><div class="panel extra-panel"><details id="extraDetails"><summary><span>帳單差異<small>漏記消費、手續費、退款等差異調整</small></span></summary><form id="extraForm" class="extra-fields"><div><label for="extraKind">差異類型</label><select id="extraKind"><option>漏記消費</option><option>海外交易手續費</option><option>退款／刷卡金回饋</option><option>前期未繳款項</option><option>前期繳款</option><option>不明消費</option><option>其他</option></select></div><div><label for="extraAmount">金額</label><input id="extraAmount" type="number" step="1" required placeholder="退款填負數"></div><div><label for="extraDate">日期</label><input id="extraDate" type="date" required></div><div><label for="extraNote">備註</label><input id="extraNote" placeholder="備註"></div><div class="wide"><label for="extraAction">處理方式</label><select id="extraAction"><option value="wait">暫不處理</option><option value="only">僅核對帳單（不改帳務）</option><option value="add">新增帳務調整</option></select></div><button class="outline wide" type="submit">＋ 新增帳單差異</button></form></details><div class="extra-caption small"><span>帳單差異明細</span><span id="extraCount">顯示 0 筆</span></div><div id="extraList"></div></div><div class="review-footer"><div class="note">核對不等於繳款。前期未繳及已繳款項僅作帳單核對，不應重複記帳。進度自動儲存。</div><button id="finishReview" class="primary" type="button">完成本期核對</button></div></section><p class="small" style="text-align:center;line-height:1.8;margin-top:25px">未登入雲端時，資料僅保存在此瀏覽器；登入後仍請定期匯出 JSON 備份。<br>本工具不會連接銀行或自動取得實際帳戶餘額。</p></main><dialog id="cloudDialog" aria-labelledby="cloudTitle"><h2 id="cloudTitle">Google 登入與雲端同步</h2><p class="small">已內建 Moneynote 的 Supabase 公開設定，直接使用 Google 登入即可。</p><div class="fields"><input id="cloudUrl" type="hidden"><input id="cloudKey" type="hidden"><div id="cloudIdentity" class="small" role="status" aria-live="polite"></div><div id="cloudAuthDiagnostic" class="small" role="status" style="white-space:pre-wrap;color:#64748b"></div><div class="two"><button type="button" class="outline" id="cloudClose">關閉</button><button type="button" class="primary" id="cloudLogin">使用 Google 登入</button></div><div class="two"><button type="button" class="outline" id="cloudSync">立即同步</button><button type="button" class="outline" id="cloudLogout">登出</button></div><div class="backup-group" style="margin-top:14px"><strong>首次安全上傳（從原始 JSON 備份）</strong><p class="small">先選擇已救援的 JSON，確認帳戶與紀錄筆數後，才會上傳到空白雲端。此操作不會改寫手機本機帳本。</p><input id="firstCloudFile" type="file" accept=".json,application/json" style="width:100%"><div id="firstCloudPreview" class="small" role="status" style="margin:10px 0;white-space:pre-wrap">尚未選取備份檔</div><button type="button" class="primary" id="firstCloudUpload" disabled>確認首次上傳到空白雲端</button></div></div></dialog><dialog id="fDialog"><div id="fDialogBody"></div></dialog><div class="toast" id="toast" role="status"></div>
+<section class="page" id="page-review"><div class="panel"><h2>信用卡帳單核對</h2><div class="fields"><div><label for="reviewCard">信用卡</label><select id="reviewCard"></select></div><div><label for="reviewMonth">帳單月份</label><input type="month" id="reviewMonth"></div><div class="review-dates"><div><span>刷卡日期範圍</span><div id="reviewRange"></div></div><div><label for="reviewDue">最後繳款截止日</label><input type="date" id="reviewDue"></div></div><div><label for="reviewAmount">銀行帳單費用</label><input type="number" step="1" id="reviewAmount" placeholder="請輸入銀行帳單金額"></div></div><div class="summary-cards"><div class="summary-card"><small>帳單金額</small><strong class="red" id="reviewTotal">—</strong></div><div class="summary-card"><small>已核對金額</small><strong class="blue" id="reviewMatched">—</strong></div><div class="summary-card net"><small>核對差額</small><strong id="reviewDiff">—</strong></div></div><h2 class="review-heading">帳單明細核對</h2><div id="reviewStatus" class="note"></div><div id="reviewList"></div></div><div class="panel extra-panel"><details id="extraDetails"><summary><span>帳單差異<small>漏記消費、手續費、退款等差異調整</small></span></summary><form id="extraForm" class="extra-fields"><div><label for="extraKind">差異類型</label><select id="extraKind"><option>漏記消費</option><option>海外交易手續費</option><option>退款／刷卡金回饋</option><option>前期未繳款項</option><option>前期繳款</option><option>不明消費</option><option>其他</option></select></div><div><label for="extraAmount">金額</label><input id="extraAmount" type="number" step="1" required placeholder="退款填負數"></div><div><label for="extraDate">日期</label><input id="extraDate" type="date" required></div><div><label for="extraNote">備註</label><input id="extraNote" placeholder="備註"></div><div class="wide"><label for="extraAction">處理方式</label><select id="extraAction"><option value="wait">暫不處理</option><option value="only">僅核對帳單（不改帳務）</option><option value="add">新增帳務調整</option></select></div><button class="outline wide" type="submit">＋ 新增帳單差異</button></form></details><div class="extra-caption small"><span>帳單差異明細</span><span id="extraCount">顯示 0 筆</span></div><div id="extraList"></div></div><div class="review-footer"><div class="note">核對不等於繳款。前期未繳及已繳款項僅作帳單核對，不應重複記帳。進度自動儲存。</div><button id="finishReview" class="primary" type="button">完成本期核對</button></div></section><p class="small" style="text-align:center;line-height:1.8;margin-top:25px">未登入雲端時，資料僅保存在此瀏覽器；登入後仍請定期匯出 JSON 備份。<br>本工具不會連接銀行或自動取得實際帳戶餘額。</p></main><dialog id="cloudDialog" aria-labelledby="cloudTitle"><h2 id="cloudTitle">Google 登入與自動雲端同步</h2><p class="small">已內建 Moneynote 的 Supabase 公開設定，直接使用 Google 登入即可。</p><div class="fields"><input id="cloudUrl" type="hidden"><input id="cloudKey" type="hidden"><div id="cloudIdentity" class="small" role="status" aria-live="polite"></div><div id="cloudAuthDiagnostic" class="small" role="status" style="white-space:pre-wrap;color:#64748b"></div><div class="two"><button type="button" class="outline" id="cloudClose">關閉</button><button type="button" class="primary" id="cloudLogin">使用 Google 登入</button></div><div class="two"><button type="button" class="outline" id="cloudSync">立即同步</button><button type="button" class="outline" id="cloudLogout">登出</button></div><div class="backup-group" style="margin-top:14px"><strong>首次安全上傳（從原始 JSON 備份）</strong><p class="small">先選擇已救援的 JSON，確認帳戶與紀錄筆數後，才會上傳到空白雲端。此操作不會改寫手機本機帳本。</p><input id="firstCloudFile" type="file" accept=".json,application/json" style="width:100%"><div id="firstCloudPreview" class="small" role="status" style="margin:10px 0;white-space:pre-wrap">尚未選取備份檔</div><button type="button" class="primary" id="firstCloudUpload" disabled>確認首次上傳到空白雲端</button></div></div></dialog><dialog id="fDialog"><div id="fDialogBody"></div></dialog><div class="toast" id="toast" role="status"></div>
 <dialog id="csvDialog"><h2>匯出 CSV</h2><div class="fields"><label>資料範圍<select id="csvRange"><option value="all">全部資料</option><option value="custom">自選期間</option></select></label><div class="two" id="csvDates" hidden><label>開始日期<input type="date" id="csvStart"></label><label>結束日期<input type="date" id="csvEnd"></label></div><label>紀錄類型<select id="csvScope"><option value="all">全部交易</option><option value="entry">收入與支出</option><option value="transfer">轉帳與繳款</option></select></label><div class="two"><button class="outline" type="button" id="csvCancel">取消</button><button class="primary" type="button" id="csvDo">下載 CSV</button></div></div></dialog><script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const KEY='personal-finance-v2';const cats=['餐飲','交通','購物','娛樂','薪資','貸款','其他'];const defaults=[['台新銀行','bank'],['國泰銀行','bank'],['台灣銀行','bank'],['現金','cash'],['信用卡-＠gogo(台新）','card'],['信用卡-＠flygo(台新）','card'],['信用卡-星展','card'],['信用卡-遠傳Friday','card']];const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const uid=()=>typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);const money=n=>'NT$'+Number(n).toLocaleString('zh-TW');const validAmount=v=>Number.isSafeInteger(Number(v))&&Number(v)>0&&Number(v)<=999999999;const safeDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v+'T12:00:00'));let data;let editing=null;let storageReadFailed=false;
 function notify(t){let el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(notify.t);notify.t=setTimeout(()=>el.style.display='none',2700)}
@@ -208,114 +208,71 @@ $('entryDate').value=today();$('transferDate').value=today();$('filterMonth').va
 const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#4266c7"/><rect x="39" y="42" width="114" height="108" rx="18" fill="white"/><path d="M61 77h70M61 99h42M61 122h70" stroke="#4266c7" stroke-width="10" stroke-linecap="round"/></svg>';let icon='data:image/svg+xml,'+encodeURIComponent(svg);for(const rel of ['icon','apple-touch-icon']){let link=document.createElement('link');link.rel=rel;link.href=icon;document.head.append(link)}let manifest={name:'我的記帳',short_name:'我的記帳',display:'standalone',start_url:location.pathname+location.search,scope:location.pathname.replace(/[^/]*$/,''),background_color:'#f5f7fb',theme_color:'#4266c7',icons:[{src:icon,sizes:'192x192',type:'image/svg+xml'}]};let link=document.createElement('link');link.rel='manifest';link.href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/manifest+json'}));document.head.append(link);
 })();
 </script><script>
-/* Moneynote official cloud connector: authenticated per-user snapshots, optimistic revision locking. */
+/* Moneynote V7.4: opt-in first restore, guarded automatic snapshot synchronization. */
 (()=>{'use strict';
-const $=id=>document.getElementById(id), KEY='personal-finance-v2';
-const CFG='moneynote-supabase-public-config';
-const BUILTIN_CONFIG={url:'https://sqfympgoirmgqaapcbld.supabase.co',key:'sb_publishable_H1hOQriEIoy-vdI9gZj21g_yhU5WT5i'};
-let client=null,session=null,revision=null,ready=false,dirty=false,busy=false,timeout=null,blocked=true,changeCounter=0;
-let config={...BUILTIN_CONFIG}; // Use this app's built-in public credentials, ignoring stale local settings.
-const status=(t,h)=>{$('cloudStatus').textContent='☁️ 雲端帳號：'+t;$('cloudHint').textContent=h||'';$('cloudIdentity').textContent=h||''};
-const valid=d=>d&&Array.isArray(d.accounts)&&Array.isArray(d.entries)&&Array.isArray(d.transfers)&&d.accounts.every(a=>a&&typeof a.id==='string');
-const read=()=>{try{let d=JSON.parse(localStorage.getItem(KEY)||'null');return valid(d)?d:null}catch{return null}};
-const put=d=>{if(!valid(d))throw Error('雲端資料格式無效');localStorage.setItem(KEY,JSON.stringify(d));location.reload()};
-const exportBackup=(d,label)=>{const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Moneynote_'+label+'_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)};
-function merge(local,remote){const out=structuredClone(remote);for(const k of ['accounts','entries','transfers','fixed','categories','reviews']){const a=Array.isArray(local[k])?local[k]:[],b=Array.isArray(out[k])?out[k]:[];const ids=new Map(b.map(x=>[x.id||x.type+'\u0000'+x.name,x]));for(const x of a){const id=x.id||x.type+'\u0000'+x.name;if(ids.has(id)){if(JSON.stringify(ids.get(id))!==JSON.stringify(x))throw Error('合併時發現相同 ID 的資料內容不同：'+k+'。請先取消並選擇保留哪一端。')}else b.push(x)}if(a.length||b.length)out[k]=b}return out}
-// OAuth status is independent of snapshot access. Never let a missing local book mask a valid login.
-const diag=(message)=>{const el=$('cloudAuthDiagnostic');if(el)el.textContent=message||''};
-const authStatus=(s)=>{session=s||null;if(s?.user){status(s.user.email||'Google 已登入','Google 驗證成功 · 尚未進行帳務上傳或覆蓋');diag('登入有效。首次雲端上傳仍須手動選擇 JSON 並確認。')}else{status('尚未登入','已設定 Supabase，請使用 Google 登入');diag('尚未取得有效登入 Session。')}};
-async function setup(){
-  if(!config.url||!config.key){status('設定未完成','Supabase 公開設定不可用');return}
-  if(!window.supabase?.createClient){status('載入失敗','無法載入 Supabase SDK，請確認網路後重新整理');diag('Supabase SDK 未載入');return}
-  try{
-    if(!client){
-      client=window.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:'moneynote-v731-auth'}});
-      client.auth.onAuthStateChange((event,s)=>{authStatus(s);if(event==='SIGNED_OUT'){ready=false;revision=null;blocked=true}});
-    }
-    const params=new URLSearchParams(location.search),hash=new URLSearchParams(location.hash.replace(/^#/,''));
-    const oauthError=params.get('error_description')||params.get('error')||hash.get('error_description')||hash.get('error');
-    if(oauthError)diag('Google 登入回傳錯誤：'+oauthError);
-    const {data,error}=await client.auth.getSession();
-    if(error)throw error;
-    authStatus(data?.session);
-    if(data?.session?.user){
-      const result=await client.auth.getUser();
-      if(result.error){diag('登入驗證未完成：'+result.error.message);return}
-      diag('已驗證 Google 登入：'+(result.data.user.email||'已登入')+'。雲端資料尚未自動下載或上傳。');
-    }else if(oauthError)diag('Google 登入回傳錯誤：'+oauthError);
-  }catch(e){status('登入檢查失敗','尚未執行任何資料同步');diag('錯誤：'+(e.message||String(e)))}
-}
-async function initialize(userId){
-  // Deliberately no automatic local/cloud reconciliation in this safety release.
-  if(session?.user?.id===userId)authStatus(session);
-}
-async function sync(){if(!ready||blocked||busy||!session?.user||!client||!navigator.onLine)return;busy=true;try{const beforeSync=changeCounter;const payload=read();if(!payload)throw Error('本機資料讀取失敗');const {data:result,error}=await client.rpc('save_my_snapshot',{expected_revision:revision,next_payload:payload});if(error)throw error;revision=typeof result==='number'?result:(typeof result?.revision==='number'?result.revision:(revision===null?1:revision+1));dirty=changeCounter!==beforeSync;status(session.user.email||'已登入',dirty?'同步中仍有新變更，準備再次同步':'已同步至 Supabase · revision '+revision)}catch(e){dirty=true;if(/conflict|revision|版本|409/i.test(e.message)){blocked=true;status('版本衝突','其他裝置已有更新，已暫停上傳以避免覆蓋。請重新整理並選擇合併。')}else status('離線／同步待重試',e.message)}finally{busy=false;if(dirty&&!blocked&&navigator.onLine){clearTimeout(timeout);timeout=setTimeout(sync,1200)}}}
-window.moneynoteCloudChanged=()=>{changeCounter++;dirty=true;/* safety mode: no automatic cloud writes */};
-window.openCloudDialog=()=>{$('cloudUrl').value=config.url||'';$('cloudKey').value=config.key||'';$('cloudDialog').showModal()};
-$('cloudClose').onclick=()=>$('cloudDialog').close();
-$('cloudLogin').onclick=async()=>{
-  const {url,key}=BUILTIN_CONFIG;
-  if(!url||!key){alert('Supabase 公開設定不可用');return}
-  try{
-    if(url!==config.url||key!==config.key){
-      config={url,key};client=null;session=null;ready=false;revision=null;blocked=true;
-      await setup();
-    }else if(!client)await setup();
-    if(!client)throw Error('Supabase SDK 尚未載入');
-    const {data:existing,error:sessionError}=await client.auth.getSession();
-    if(sessionError)throw sessionError;
-    if(existing?.session?.user){authStatus(existing.session);diag('目前已登入，無須再次跳轉 Google。');return}
-    diag('正在前往 Google 登入。完成後請確認此處顯示 Google 已登入。');
-    const redirectTo=location.origin+location.pathname;
-    const {data,error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
-    if(error)throw error;
-    if(data?.url)diag('已開始 Google 登入重新導向；若返回後仍未登入，請查看錯誤訊息。');
-  }catch(e){diag('Google 登入失敗：'+(e.message||String(e)));alert('Google 登入失敗：'+(e.message||String(e)))}
-};
-$('cloudSync').onclick=async()=>{if(!session){alert('請先使用 Google 登入');return}alert('為保護已救援的原始帳務，手動同步暫時停用。首次同步請使用下方「從原始 JSON 備份」功能。');};
-$('cloudLogout').onclick=async()=>{if(client){if(dirty&&!confirm('仍有未同步資料。登出後資料仍留在本機，確定登出？'))return;const {error}=await client.auth.signOut();if(error)alert(error.message);else{session=null;ready=false;revision=null;status('已登出','帳務仍保留在本機')}}};
-window.addEventListener('online',()=>{if(dirty&&!blocked)sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dirty&&!blocked)sync()});
-// 首次同步必須由使用者明確選取救援備份；不依賴目前可能為空的本機帳本。
-let firstBackup=null;
-const firstFile=$('firstCloudFile'), firstPreview=$('firstCloudPreview'), firstUpload=$('firstCloudUpload');
+const $=id=>document.getElementById(id),KEY='personal-finance-v2';
+const CONFIG={url:'https://sqfympgoirmgqaapcbld.supabase.co',key:'sb_publishable_H1hOQriEIoy-vdI9gZj21g_yhU5WT5i'};
+const AUTH_KEY='moneynote-v731-auth';
+const markerKey=uid=>'moneynote-v74-synced-'+uid;
+const markSynced=d=>{if(session?.user)try{localStorage.setItem(markerKey(session.user.id),JSON.stringify(d))}catch{}};
+const getSynced=()=>{try{return JSON.parse(localStorage.getItem(markerKey(session.user.id))||'null')}catch{return null}};
+let client=null,session=null,revision=null,ready=false,blocked=true,busy=false,dirty=false,timer=null,serial=0,remoteCache=null,firstBackup=null,initializing=false;
+const status=(title,detail)=>{$('cloudStatus').textContent='☁️ 雲端帳號：'+title;$('cloudHint').textContent=detail||'';$('cloudIdentity').textContent=detail||''};
+const diag=s=>{$('cloudAuthDiagnostic').textContent=s||''};
+const valid=d=>d&&Array.isArray(d.accounts)&&Array.isArray(d.entries)&&Array.isArray(d.transfers)&&d.accounts.every(a=>a&&typeof a.id==='string'&&typeof a.name==='string')&&d.entries.every(e=>e&&typeof e.id==='string'&&d.accounts.some(a=>a.id===e.accountId))&&d.transfers.every(t=>t&&typeof t.id==='string'&&d.accounts.some(a=>a.id===t.fromId)&&d.accounts.some(a=>a.id===t.toId));
+const read=()=>{try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return valid(d)?d:null}catch{return null}};
 const counts=d=>({accounts:d.accounts.length,entries:d.entries.length,transfers:d.transfers.length,categories:Array.isArray(d.categories)?d.categories.length:0});
-firstFile.addEventListener('change',async()=>{
-  firstBackup=null;firstUpload.disabled=true;
-  const file=firstFile.files?.[0];if(!file){firstPreview.textContent='尚未選取備份檔';return}
-  try{
-    if(file.size>5*1024*1024)throw Error('備份超過 5MB，請先停止操作');
-    const d=JSON.parse(await file.text());
-    if(!valid(d))throw Error('JSON 格式不符合 Moneynote 帳務資料結構');
-    if(d.entries.length===0||d.accounts.length===0)throw Error('備份中沒有帳戶或收支紀錄，已禁止上傳');
-    firstBackup=d;
-    const c=counts(d);
-    firstPreview.textContent=`檔案：${file.name}\n帳戶 ${c.accounts} 筆 · 收支 ${c.entries} 筆 · 轉帳 ${c.transfers} 筆 · 分類 ${c.categories} 筆\n尚未上傳。請核對與救援畫面一致。`;
-    firstUpload.disabled=false;
-  }catch(e){firstPreview.textContent='無法使用這份備份：'+e.message}
-});
-firstUpload.addEventListener('click',async()=>{
-  if(!firstBackup||!client||!session?.user){alert('請先完成 Google 登入並選擇有效 JSON');return}
-  const c=counts(firstBackup);
-  if(!confirm(`即將上傳備份：\n帳戶 ${c.accounts} 筆\n收支 ${c.entries} 筆\n轉帳 ${c.transfers} 筆\n\n僅允許雲端目前為空時建立第一份快照，不修改本機資料。是否繼續？`))return;
-  firstUpload.disabled=true;
-  try{
-    const uid=session.user.id;
-    const {data:existing,error:checkError}=await client.from('user_snapshots').select('revision').eq('user_id',uid).maybeSingle();
-    if(checkError)throw checkError;
-    if(existing)throw Error('雲端已有資料，為避免覆蓋已停止上傳');
-    const {data:result,error}=await client.rpc('save_my_snapshot',{expected_revision:null,next_payload:firstBackup});
-    if(error)throw error;
-    const {data:verified,error:verifyError}=await client.from('user_snapshots').select('revision,payload').eq('user_id',uid).single();
-    if(verifyError)throw verifyError;
-    const vc=counts(verified.payload);
-    if(JSON.stringify(c)!==JSON.stringify(vc))throw Error('雲端筆數核對不一致，請暫停使用並檢查');
-    revision=verified.revision;ready=true;blocked=true;dirty=false;
-    status(session.user.email||'已登入',`雲端首次備份完成：${vc.accounts} 帳戶／${vc.entries} 收支／${vc.transfers} 轉帳。自動同步仍暫停。`);
-    firstPreview.textContent=`已驗證雲端資料：帳戶 ${vc.accounts}、收支 ${vc.entries}、轉帳 ${vc.transfers}、分類 ${vc.categories}。請在 iPad 重新登入，選擇下載雲端資料。`;
-    alert('首次雲端備份成功，已重新讀取並核對筆數。手機本機帳本未修改。');
-  }catch(e){firstPreview.textContent='上傳未完成或驗證失敗：'+(e.message||e);alert('首次同步未確認成功：'+(e.message||e))}
-  finally{firstUpload.disabled=false}
-});
+const populated=d=>!!d&&(d.entries.length>0||d.transfers.length>0||((d.fixed||[]).length>0)||((d.reviews||[]).length>0));
+const stable=d=>JSON.stringify(d, (k,v)=>v); // exact snapshot comparison, preserving all original fields
+const equivalent=(a,b)=>{if(!a||!b)return false;for(const k of ['accounts','entries','transfers','fixed','categories','reviews']){const aa=Array.isArray(a[k])?a[k]:[],bb=Array.isArray(b[k])?b[k]:[];if(aa.length!==bb.length)return false;const order=x=>JSON.stringify(x.slice().sort((p,q)=>String(p.id||p.type+'|'+p.name||p.month).localeCompare(String(q.id||q.type+'|'+q.name||q.month))));if(order(aa)!==order(bb))return false}return true};
+const downloadBackup=(d,label)=>{const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Moneynote_'+label+'_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)};
+const show=(message)=>{diag(message);$('cloudDialog').showModal()};
+const cloudButton=$('cloudSync');cloudButton.textContent='下載雲端帳本／檢查同步';
+const actions=document.createElement('div');actions.className='backup-group';actions.innerHTML='<div class="backup-group-title">雲端同步管理</div><p class="small" id="cloudSyncInfo">登入後檢查雲端資料。首次下載前會先備份本機帳本。</p><div class="two"><button type="button" class="outline" id="cloudDownload">下載雲端資料到本機</button><button type="button" class="outline" id="cloudRetry">檢查版本／重新同步</button></div>';
+cloudButton.closest('.two').after(actions);
+const setInfo=t=>{$('cloudSyncInfo').textContent=t};
+async function fetchRemote(){if(!client||!session?.user)throw Error('請先登入 Google');const {data,error}=await client.from('user_snapshots').select('revision,payload').eq('user_id',session.user.id).maybeSingle();if(error)throw error;if(data&&!valid(data.payload))throw Error('雲端資料格式不符合 Moneynote，已停止同步');return data||null}
+function hold(reason){ready=false;blocked=true;dirty=true;status(session?.user?.email||'已登入',reason);setInfo(reason)}
+async function adopt(remote,ask=true){if(!remote)throw Error('雲端目前沒有帳本，請先進行首次上傳');if(!valid(remote.payload))throw Error('雲端資料無效');const local=read();if(ask){const lc=local?counts(local):null,rc=counts(remote.payload);const message=`即將把雲端資料下載到這台裝置。\n雲端：${rc.accounts} 帳戶、${rc.entries} 收支、${rc.transfers} 轉帳。\n本機：${lc?lc.accounts+' 帳戶、'+lc.entries+' 收支、'+lc.transfers+' 轉帳':'無有效帳本'}。\n\n若本機有資料，會先下載 JSON 備份，再以雲端帳本取代本機。確定繼續？`;if(!confirm(message))return false}
+if(local)downloadBackup(local,'下載雲端前_本機備份');
+try{localStorage.setItem(KEY,JSON.stringify(remote.payload))}catch(e){throw Error('本機儲存失敗，未套用雲端資料：'+e.message)}
+revision=remote.revision;remoteCache=remote;ready=true;blocked=false;dirty=false;markSynced(remote.payload);
+status(session.user.email,'已下載雲端資料，將自動同步後續變更 · revision '+revision);
+setInfo('已下載雲端帳本。重新整理後，後續記帳會自動同步。');location.reload();return true}
+async function inspect(){if(initializing||!session?.user)return;initializing=true;try{const remote=await fetchRemote();remoteCache=remote;const local=read();if(!remote){ready=false;blocked=true;revision=null;status(session.user.email,'雲端尚無帳本：請使用下方 JSON 首次安全上傳');setInfo('雲端目前為空。請先從原始 JSON 備份首次上傳。');return}
+revision=remote.revision;
+if(equivalent(local,remote.payload)){ready=true;blocked=false;dirty=false;markSynced(remote.payload);status(session.user.email,'已連線 · 自動同步已啟用 · revision '+revision);setInfo('本機與雲端內容一致。後續修改會自動上傳。');return}
+const previous=getSynced();
+if(previous&&!dirty&&equivalent(local,previous)){await adopt(remote,false);return}
+ready=false;blocked=true;dirty=false;const lc=local?counts(local):null,rc=counts(remote.payload);
+const description=`雲端 ${rc.entries} 筆收支／${rc.transfers} 筆轉帳；本機 ${lc?lc.entries:0} 筆收支／${lc?lc.transfers:0} 筆轉帳。資料不同，已停止自動覆蓋。`;
+status(session.user.email,description);setInfo(description+' 請按「下載雲端資料到本機」，或先檢查兩份備份。');
+if(!populated(local)){show('找到雲端帳本！請按「下載雲端資料到本機」，系統會先備份本機再下載。')}
+}catch(e){hold('無法檢查雲端版本：'+e.message)}finally{initializing=false}}
+async function sync(){if(!ready||blocked||busy||!session?.user||!navigator.onLine)return;busy=true;try{const payload=read();if(!payload)throw Error('本機帳本無效');if(!populated(payload))throw Error('本機帳本為空，已禁止自動上傳');const startSerial=serial;
+// optimistic revision check occurs server-side; a stale device must never overwrite another device.
+const {data:result,error}=await client.rpc('save_my_snapshot',{expected_revision:revision,next_payload:payload});if(error)throw error;
+revision=typeof result==='number'?result:typeof result?.revision==='number'?result.revision:revision+1;
+remoteCache={revision,payload};dirty=serial!==startSerial;if(!dirty)markSynced(payload);
+status(session.user.email,dirty?'有新變更，準備繼續同步':'已自動同步 · revision '+revision);setInfo(dirty?'同步中仍有變更，正在繼續':'自動同步成功，revision '+revision);
+}catch(e){dirty=true;if(/revision|conflict|版本|409|stale|does not match/i.test(e.message)){hold('雲端版本已變更！已停止上傳，請檢查雲端並手動選擇下載，避免覆蓋其他裝置資料。')}else{status(session.user.email,'同步失敗，保留本機資料：'+e.message);setInfo('同步待重試：'+e.message)}}finally{busy=false;if(dirty&&ready&&!blocked&&navigator.onLine){clearTimeout(timer);timer=setTimeout(sync,2500)}}}
+window.moneynoteCloudChanged=()=>{serial++;dirty=true;if(ready&&!blocked){clearTimeout(timer);timer=setTimeout(sync,1000)}else if(session?.user){setInfo('本機已有變更，但雲端尚未啟用或存在版本差異；未自動上傳。')}};
+window.openCloudDialog=()=>{$('cloudUrl').value=CONFIG.url;$('cloudKey').value=CONFIG.key;$('cloudDialog').showModal()};
+$('cloudClose').onclick=()=>$('cloudDialog').close();
+$('cloudLogin').onclick=async()=>{try{if(!client)throw Error('Supabase 尚未載入');const {data,error}=await client.auth.getSession();if(error)throw error;if(data?.session?.user){session=data.session;await inspect();return}const {error:loginError}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(loginError)throw loginError}catch(e){diag('登入失敗：'+e.message);alert('Google 登入失敗：'+e.message)}};
+$('cloudLogout').onclick=async()=>{if(!client)return;if(dirty&&!confirm('本機可能有未同步資料，登出前請先匯出 JSON 備份。確定登出？'))return;const {error}=await client.auth.signOut();if(error){alert(error.message);return}session=null;ready=false;blocked=true;revision=null;status('已登出','資料仍留在本機')};
+$('cloudDownload').onclick=async()=>{try{const remote=await fetchRemote();if(!remote)throw Error('雲端目前沒有帳本');await adopt(remote,true)}catch(e){alert('下載失敗：'+e.message)}};
+cloudButton.onclick=async()=>{if(!session?.user){alert('請先登入 Google');return}await inspect();if(ready&&dirty)await sync()};
+$('cloudRetry').onclick=async()=>{if(!session?.user){alert('請先登入 Google');return}await inspect();if(ready&&dirty)await sync()};
+window.addEventListener('online',()=>{if(ready&&!blocked&&dirty)sync()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&session?.user){if(ready&&!blocked){if(dirty)sync();else inspect()}else inspect()}});
+window.addEventListener('storage',e=>{if(e.key===KEY&&ready){hold('偵測到其他分頁修改帳本，已暫停同步。請重新整理後確認資料。')}});
+const firstFile=$('firstCloudFile'),firstPreview=$('firstCloudPreview'),firstUpload=$('firstCloudUpload');
+firstFile.addEventListener('change',async()=>{firstBackup=null;firstUpload.disabled=true;const file=firstFile.files?.[0];if(!file){firstPreview.textContent='尚未選取備份檔';return}try{if(file.size>5*1024*1024)throw Error('備份檔超過 5MB');const d=JSON.parse(await file.text());if(!valid(d)||!populated(d))throw Error('備份格式不符合要求或沒有交易紀錄');firstBackup=d;const c=counts(d);firstPreview.textContent=`${file.name}\n帳戶 ${c.accounts} · 收支 ${c.entries} · 轉帳 ${c.transfers} · 分類 ${c.categories}\n尚未上傳。`;firstUpload.disabled=false}catch(e){firstPreview.textContent='無法使用這份備份：'+e.message}});
+firstUpload.onclick=async()=>{if(!session?.user||!client||!firstBackup){alert('請先登入 Google 並選擇 JSON');return}const c=counts(firstBackup);if(!confirm(`首次上傳 JSON 到空白雲端：\n帳戶 ${c.accounts} · 收支 ${c.entries} · 轉帳 ${c.transfers}\n不會改寫本機資料。確定上傳？`))return;firstUpload.disabled=true;try{const existing=await fetchRemote();if(existing)throw Error('雲端已有帳本，已禁止首次上傳覆蓋');const {error}=await client.rpc('save_my_snapshot',{expected_revision:null,next_payload:firstBackup});if(error)throw error;const verified=await fetchRemote();if(!verified||!equivalent(verified.payload,firstBackup))throw Error('雲端資料核對不一致，請停止操作');remoteCache=verified;revision=verified.revision;ready=false;blocked=true;dirty=false;firstPreview.textContent=`首次上傳成功，已核對：${c.accounts} 帳戶、${c.entries} 收支、${c.transfers} 轉帳。\n請按「下載雲端資料到本機」啟用此裝置的自動同步。`;status(session.user.email,'首次上傳成功 · 請下載雲端帳本到這台裝置以啟用同步');alert('首次上傳成功！接著請按「下載雲端資料到本機」，讓這台裝置開始自動同步。')}catch(e){firstPreview.textContent='首次上傳未完成或驗證失敗：'+e.message;alert(firstPreview.textContent)}finally{firstUpload.disabled=false}};
+async function setup(){if(!window.supabase?.createClient){status('SDK 載入失敗','請確認網路');return}try{client=window.supabase.createClient(CONFIG.url,CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:AUTH_KEY}});
+client.auth.onAuthStateChange((event,s)=>{if(event==='SIGNED_OUT'){session=null;ready=false;blocked=true;revision=null;status('尚未登入','本機資料仍保留')}else if(s?.user){const was=session?.user?.id;session=s;status(s.user.email,'Google 登入成功 · 正在確認雲端帳本');if(was!==s.user.id)setTimeout(()=>inspect(),0)}});
+const {data,error}=await client.auth.getSession();if(error)throw error;if(data?.session?.user){session=data.session;status(session.user.email,'已登入 · 正在檢查雲端帳本');await inspect()}else status('尚未登入','請使用 Google 登入');
+}catch(e){hold('登入或雲端檢查失敗：'+e.message);diag(e.message)}}
 setup();
 })();
 </script></body></html>
